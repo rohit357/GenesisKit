@@ -1,47 +1,69 @@
 .gk-button {
-  --gk-button-bg: #2563eb;
-  --gk-button-fg: #ffffff;
-  --gk-button-border: transparent;
-  --gk-button-hover-bg: #1d4ed8;
-  --gk-button-focus-ring: rgb(37 99 235 / 35%);
+  --_gk-button-depth:
+    inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 -1px 0 rgb(0 0 0 / 9%), var(--gk-shadow-sm);
   align-items: center;
-  background: var(--gk-button-bg);
-  border: 1px solid var(--gk-button-border);
+  background: var(--gk-button-bg, var(--gk-button-primary-bg, var(--gk-color-primary)));
+  border: 1px solid var(--gk-button-border, var(--gk-button-primary-border, transparent));
   border-radius: var(--gk-button-radius, var(--gk-radius-sm));
+  box-shadow: var(--gk-button-shadow, var(--_gk-button-depth));
   box-sizing: border-box;
-  color: var(--gk-button-fg);
+  color: var(--gk-button-fg, var(--gk-button-primary-fg, var(--gk-color-primary-foreground)));
   cursor: pointer;
   display: inline-flex;
-  font: inherit;
+  font-family: var(--gk-font-sans);
   font-weight: var(--gk-font-weight-semibold);
   gap: var(--gk-space-4);
   justify-content: center;
+  letter-spacing: -0.015em;
   line-height: var(--gk-leading-tight);
-  min-width: 5.5rem;
   position: relative;
   text-decoration: none;
-  transition:
-    background-color var(--gk-motion-fast) var(--gk-ease-standard),
-    border-color var(--gk-motion-fast) var(--gk-ease-standard),
-    box-shadow var(--gk-motion-fast) var(--gk-ease-standard),
-    color var(--gk-motion-fast) var(--gk-ease-standard),
-    transform var(--gk-motion-fast) var(--gk-ease-standard);
+  transition-property:
+    background-color, background-position, border-color, box-shadow, color, transform;
+  transition-duration: var(--gk-motion-fast);
+  transition-timing-function: var(--gk-ease-standard);
 }
 
-.gk-button:hover:not(:disabled) {
-  background: var(--gk-button-hover-bg);
-  box-shadow: var(--gk-button-hover-shadow, var(--gk-shadow-sm));
-  transform: translateY(var(--gk-button-hover-translate, -1px));
+.gk-button__label {
+  align-items: center;
+  display: inline-flex;
+  gap: inherit;
+  justify-content: center;
+}
+
+.gk-button:hover:enabled {
+  background: var(
+    --gk-button-hover-bg,
+    var(--gk-button-primary-hover-bg, var(--gk-color-primary-hover))
+  );
+  box-shadow: var(--gk-button-hover-shadow, var(--gk-button-shadow, var(--_gk-button-depth)));
 }
 
 .gk-button:focus-visible {
-  outline: 3px solid var(--gk-button-focus-ring);
-  outline-offset: 2px;
+  outline: 2px solid var(--gk-button-focus-ring, var(--gk-focus-ring));
+  outline-offset: 3px;
 }
 
 .gk-button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.52;
+  box-shadow: none;
+}
+
+.gk-button--loading:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gk-button:hover:enabled {
+    transform: translateY(var(--gk-button-hover-translate, -1px));
+  }
+
+  .gk-button:active:enabled {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
 }
 
 .gk-button--sm {
@@ -62,27 +84,33 @@
   padding: var(--gk-space-6) var(--gk-space-9);
 }
 
-/* Existing variants ------------------------------------------------------ */
-
 .gk-button--secondary {
   --gk-button-bg: var(--gk-button-secondary-bg, var(--gk-color-surface));
-  --gk-button-fg: var(--gk-button-secondary-fg, var(--gk-color-primary));
-  --gk-button-border: var(--gk-button-secondary-border, var(--gk-color-primary-border));
-  --gk-button-hover-bg: var(--gk-button-secondary-hover-bg, var(--gk-color-primary-soft));
+  --gk-button-fg: var(--gk-button-secondary-fg, var(--gk-color-text));
+  --gk-button-border: var(--gk-button-secondary-border, var(--gk-color-border));
+  --gk-button-hover-bg: var(--gk-button-secondary-hover-bg, var(--gk-color-surface-subtle));
+  --_gk-button-depth: var(--gk-shadow-sm);
+}
+
+.gk-button--ghost,
+.gk-button--link,
+.gk-button--outline,
+.gk-button--soft {
+  --_gk-button-depth: none;
+  --gk-button-hover-translate: 0px;
 }
 
 .gk-button--ghost {
   --gk-button-bg: var(--gk-button-ghost-bg, transparent);
-  --gk-button-fg: var(--gk-button-ghost-fg, var(--gk-color-primary));
-  --gk-button-hover-bg: var(--gk-button-ghost-hover-bg, var(--gk-color-primary-soft));
+  --gk-button-fg: var(--gk-button-ghost-fg, var(--gk-color-text));
+  --gk-button-hover-bg: var(--gk-button-ghost-hover-bg, var(--gk-color-surface-subtle));
 }
 
 .gk-button--danger {
   --gk-button-bg: var(--gk-button-danger-bg, var(--gk-color-danger));
+  --gk-button-fg: var(--gk-button-danger-fg, var(--gk-color-danger-foreground));
   --gk-button-hover-bg: var(--gk-button-danger-hover-bg, var(--gk-color-danger-strong));
 }
-
-/* New variants ---------------------------------------------------------- */
 
 .gk-button--outline {
   --gk-button-bg: var(--gk-button-outline-bg, transparent);
@@ -96,12 +124,11 @@
   --gk-button-fg: var(--gk-button-soft-fg, var(--gk-color-primary));
   --gk-button-border: var(--gk-button-soft-border, transparent);
   --gk-button-hover-bg: var(--gk-button-soft-hover-bg, var(--gk-color-primary-soft));
-  --gk-button-hover-shadow: none;
-  --gk-button-hover-translate: 0;
 }
 
-.gk-button--soft:hover:not(:disabled) {
-  background: var(--gk-button-soft-hover-bg, var(--gk-color-primary-border));
+.gk-button--soft:hover:enabled {
+  color: var(--gk-button-soft-hover-fg, var(--gk-color-primary-hover));
+  border-color: var(--gk-color-primary-border);
 }
 
 .gk-button--link {
@@ -109,8 +136,6 @@
   --gk-button-fg: var(--gk-button-link-fg, var(--gk-color-primary));
   --gk-button-border: var(--gk-button-link-border, transparent);
   --gk-button-hover-bg: var(--gk-button-link-hover-bg, transparent);
-  --gk-button-hover-shadow: none;
-  --gk-button-hover-translate: 0;
   border: 0;
   min-width: 0;
   padding: 0;
@@ -125,52 +150,30 @@
 .gk-button--gradient {
   --gk-button-bg: var(
     --gk-button-gradient-bg,
-    linear-gradient(135deg, var(--gk-color-primary), var(--gk-color-primary-hover))
+    linear-gradient(
+      115deg,
+      var(--gk-color-primary-hover),
+      var(--gk-color-primary) 48%,
+      var(--gk-color-primary-hover)
+    )
   );
   --gk-button-fg: var(--gk-button-gradient-fg, var(--gk-color-primary-foreground));
   --gk-button-border: var(--gk-button-gradient-border, transparent);
-  --gk-button-hover-bg: var(
-    --gk-button-gradient-hover-bg,
-    linear-gradient(135deg, var(--gk-color-primary-hover), var(--gk-color-primary))
+  --gk-button-hover-bg: var(--gk-button-gradient-hover-bg, var(--gk-button-bg));
+  --gk-button-hover-shadow: var(
+    --gk-button-gradient-shadow,
+    0 5px 14px -4px color-mix(in srgb, var(--gk-color-primary) 55%, transparent)
   );
-  --gk-button-hover-shadow: var(--gk-button-gradient-shadow, var(--gk-shadow-md));
+  background-size: 200% 100%;
+  transition-duration: var(--gk-motion-emphasis);
 }
 
-/* Layout modifiers ------------------------------------------------------ */
+.gk-button--gradient:hover:enabled {
+  background-size: 200% 100%;
+  background-position: 100% 0;
+}
 
 .gk-button--full-width {
   display: flex;
   width: 100%;
-}
-
-/* Loading --------------------------------------------------------------- */
-
-.gk-button__spinner {
-  animation: gk-button-spin 700ms linear infinite;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  height: var(--gk-button-loading-width);
-  width: var(--gk-button-loading-width);
-}
-
-.gk-button__label--loading {
-  opacity: 0.75;
-}
-
-@keyframes gk-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gk-button,
-  .gk-button__spinner {
-    animation-duration: 0.001ms;
-    transition-duration: 0.001ms;
-  }
-  .gk-button:hover:not(:disabled) {
-    transform: none;
-  }
 }

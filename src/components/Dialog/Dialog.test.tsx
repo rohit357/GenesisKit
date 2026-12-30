@@ -38,6 +38,18 @@ describe("Dialog", () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it("uses a scoped portal target when provided", () => {
+    const scope = document.createElement("section");
+    const { unmount } = render(
+      <Dialog open title="Scoped" onClose={vi.fn()} container={scope}>
+        Content
+      </Dialog>
+    );
+    expect(scope.querySelector('[role="dialog"]')).toHaveTextContent("Content");
+    unmount();
+    expect(scope).toBeEmptyDOMElement();
+  });
+
   it("does not render when closed", () => {
     render(
       <Dialog open={false} title="Hidden" onClose={vi.fn()}>

@@ -12,9 +12,7 @@ selection, disabled tabs, and Home/End/arrow-key navigation.
 ## Variants
 
 - `underline` (default) — classic tab row with an active underline.
-- `pills` — each tab rendered as a soft pill; active uses the primary
-  background + primary foreground. Good for in-page filtering and tool
-  switchers.
+- `pills` uses a segmented track with a raised selection. Both variants slide the indicator when the selection changes and respect reduced motion.
 
 ## Behavior flags
 

@@ -30,8 +30,7 @@ export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
   /**
    * Visual treatment for the tab list.
    * - `underline` (default): classic tab row with an active underline.
-   * - `pills`: each tab rendered as a soft pill; active uses the primary
-   *   soft background + primary foreground.
+   * - `pills`: segmented track with a sliding, raised selection.
    */
   variant?: TabsVariant;
 }

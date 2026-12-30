@@ -40,7 +40,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && <span className="gk-button__spinner" aria-hidden="true" />}
-        <span className={cx(loading && "gk-button__label--loading")}>{children}</span>
+        <span className={cx("gk-button__label", loading && "gk-button__label--loading")}>
+          {children}
+        </span>
       </button>
     );
   }

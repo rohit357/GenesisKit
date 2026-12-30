@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react";
 
+import "@fontsource-variable/geist";
 import "../src/styles.css";
 
 const THEMES = [
@@ -23,6 +24,8 @@ const PERSONALITIES = [
 
 const preview: Preview = {
   parameters: {
+    layout: "fullscreen",
+    options: { storySort: { order: ["Showcase", ["Library", "*"], "Components"] } },
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i }
     },
@@ -62,6 +65,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
+      if (context.parameters.library) return <Story />;
       const theme = context.globals.theme ?? "gk-theme-genesis";
       const density = context.globals.density ?? "comfortable";
       const personality = context.globals.personality ?? "none";
@@ -74,7 +78,9 @@ const preview: Preview = {
           style={{
             background: "var(--gk-color-canvas)",
             color: "var(--gk-color-text)",
-            padding: "2rem",
+            boxSizing: "border-box",
+            fontFamily: "var(--gk-font-sans)",
+            padding: "clamp(1rem, 4vw, 3rem)",
             minHeight: "100vh"
           }}
         >

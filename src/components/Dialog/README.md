@@ -14,3 +14,19 @@ explicit action.
 
 Sizes: `sm` (24rem), `md` (32rem, default), `lg` (42rem). Use the size that
 matches the content; small for confirmations, large for detailed content.
+The portal defaults to `document.body`. To inherit a local theme, pass a DOM
+element inside the themed area as `container`. Use a target outside transformed
+or clipped parents so the backdrop can cover the viewport.
+
+```tsx
+const [target, setTarget] = useState<HTMLDivElement | null>(null);
+
+return (
+  <section className="gk-theme-midnight">
+    <div ref={setTarget} />
+    <Dialog container={target} open={open} onClose={close} title="Settings">
+      Preferences
+    </Dialog>
+  </section>
+);
+```

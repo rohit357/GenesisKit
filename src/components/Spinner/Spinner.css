@@ -1,15 +1,39 @@
 .gk-spinner {
+  color: var(--gk-spinner-color, var(--gk-color-primary));
   display: inline-flex;
+  vertical-align: middle;
+  overflow: clip;
 }
-.gk-spinner__circle {
-  animation: gk-spinner-rotate 700ms linear infinite;
+
+.gk-spinner__circle,
+.gk-button__spinner {
+  animation: gk-spinner-rotate 780ms linear infinite;
   border: 2px solid currentColor;
-  border-right-color: transparent;
+  border-color: currentColor currentColor transparent transparent;
   border-radius: 50%;
+  box-sizing: border-box;
   display: block;
+  flex-shrink: 0;
   height: 1.25rem;
   width: 1.25rem;
+  position: relative;
 }
+
+.gk-spinner__circle::before,
+.gk-button__spinner::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid currentColor;
+  border-radius: inherit;
+  opacity: 0.22;
+}
+
+.gk-button__spinner {
+  width: var(--gk-button-loading-width, 1em);
+  height: var(--gk-button-loading-width, 1em);
+}
+
 .gk-spinner--sm .gk-spinner__circle {
   height: 0.875rem;
   width: 0.875rem;
@@ -19,13 +43,20 @@
   height: 2rem;
   width: 2rem;
 }
+.gk-spinner--lg .gk-spinner__circle::before {
+  border-width: 3px;
+  inset: -3px;
+}
+
 @keyframes gk-spinner-rotate {
   to {
     transform: rotate(360deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .gk-spinner__circle {
-    animation-duration: 0.001ms;
+  .gk-spinner__circle,
+  .gk-button__spinner {
+    animation: none;
   }
 }

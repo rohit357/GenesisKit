@@ -1,57 +1,22 @@
-/*
- * GenesisKit design tokens.
- * Apply a theme class to any container to scope a different visual scheme:
- * <div className="gk-theme-midnight">…</div>
- */
-:root,
-.gk-theme-genesis {
+/* Size, type and timing inherit independently of nested color themes. */
+:root {
   --gk-font-sans:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --gk-color-canvas: #f8fafc;
-  --gk-color-surface: #ffffff;
-  --gk-color-surface-subtle: #f1f5f9;
-  --gk-color-text: #172033;
-  --gk-color-heading: #0f172a;
-  --gk-color-muted: #475569;
-  --gk-color-placeholder: #64748b;
-  --gk-color-border: #cbd5e1;
-  --gk-color-border-subtle: #e2e8f0;
-  --gk-color-primary: #2563eb;
-  --gk-color-primary-hover: #1d4ed8;
-  --gk-color-primary-soft: #eff6ff;
-  --gk-color-primary-border: #93c5fd;
-  --gk-color-primary-foreground: #ffffff;
-  --gk-color-success: #166534;
-  --gk-color-success-soft: #f0fdf4;
-  --gk-color-success-border: #86efac;
-  --gk-color-warning: #92400e;
-  --gk-color-warning-soft: #fffbeb;
-  --gk-color-warning-border: #fcd34d;
-  --gk-color-danger: #b91c1c;
-  --gk-color-danger-strong: #991b1b;
-  --gk-color-danger-soft: #fef2f2;
-  --gk-color-danger-border: #fca5a5;
-  --gk-focus-ring: rgb(37 99 235 / 32%);
-  --gk-overlay: rgb(15 23 42 / 55%);
-  --gk-shadow-sm: 0 1px 2px rgb(15 23 42 / 8%);
-  --gk-shadow-md: 0 8px 24px rgb(15 23 42 / 8%);
-  --gk-shadow-lg: 0 24px 60px rgb(15 23 42 / 22%);
-  --gk-radius-sm: 0.5rem;
-  --gk-radius-md: 0.75rem;
-  --gk-radius-lg: 0.875rem;
-  --gk-radius-xl: 1.25rem;
+    "Geist Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gk-radius-sm: 0.5625rem;
+  --gk-radius-md: 0.875rem;
+  --gk-radius-lg: 1.125rem;
+  --gk-radius-xl: 1.5rem;
   --gk-radius-full: 999px;
-
-  /* Dialog size scale. */
   --gk-dialog-size-sm: 24rem;
   --gk-dialog-size-md: 32rem;
   --gk-dialog-size-lg: 42rem;
 
-  --gk-motion-fast: 150ms;
-  --gk-motion-enter: 200ms;
-  --gk-motion-emphasis: 220ms;
+  --gk-motion-fast: 140ms;
+  --gk-motion-enter: 220ms;
+  --gk-motion-emphasis: 310ms;
   --gk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --gk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --gk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gk-ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
 
   /* Spacing scale — 2px step, matches the existing component rhythm. */
   --gk-space-1: 0.125rem;
@@ -85,45 +50,106 @@
   --gk-leading-relaxed: 1.5;
 }
 
+/* Reset neutral and feedback colors when nesting a light theme in Midnight. */
+:root,
+.gk-theme-genesis,
+.gk-theme-emerald,
+.gk-theme-rose {
+  --gk-color-canvas: #f7f8fa;
+  --gk-color-surface: #fff;
+  --gk-color-surface-subtle: #f1f3f6;
+  --gk-color-text: #232633;
+  --gk-color-heading: #13151e;
+  --gk-color-muted: #555e70;
+  --gk-color-placeholder: #666e80;
+  --gk-color-border: #ced2dc;
+  --gk-color-border-subtle: #e3e6ed;
+  --gk-color-control: #848c9c;
+  --gk-color-primary: #4545df;
+  --gk-color-primary-hover: #3432c0;
+  --gk-color-primary-soft: #eeefff;
+  --gk-color-primary-border: #c9cbff;
+  --gk-color-primary-foreground: #fff;
+  --gk-color-success: #067352;
+  --gk-color-success-soft: #e6f9f0;
+  --gk-color-success-border: #afebd2;
+  --gk-color-warning: #955008;
+  --gk-color-warning-soft: #fff6df;
+  --gk-color-warning-border: #f6dc9c;
+  --gk-color-danger: #c62442;
+  --gk-color-danger-strong: #a61734;
+  --gk-color-danger-soft: #fff0f2;
+  --gk-color-danger-border: #ffc9d2;
+  --gk-color-danger-foreground: #fff;
+  --gk-focus-ring: #5858ed;
+  --gk-overlay: rgb(16 20 35 / 38%);
+  --gk-shadow-sm: 0 1px 2px rgb(22 28 48 / 6%), 0 2px 4px rgb(22 28 48 / 3%);
+  --gk-shadow-md: 0 2px 4px -1px rgb(22 28 48 / 6%), 0 8px 22px -8px rgb(22 28 48 / 12%);
+  --gk-shadow-lg: 0 4px 12px -3px rgb(16 20 35 / 12%), 0 24px 56px -12px rgb(16 20 35 / 25%);
+}
+
+.gk-theme-genesis,
+.gk-theme-emerald,
+.gk-theme-rose {
+  color-scheme: light;
+}
+
 .gk-theme-midnight {
-  --gk-color-canvas: #0b1120;
-  --gk-color-surface: #111827;
-  --gk-color-surface-subtle: #1e293b;
-  --gk-color-text: #e2e8f0;
-  --gk-color-heading: #f8fafc;
-  --gk-color-muted: #94a3b8;
-  --gk-color-placeholder: #94a3b8;
-  --gk-color-border: #475569;
-  --gk-color-border-subtle: #334155;
-  --gk-color-primary: #60a5fa;
-  --gk-color-primary-hover: #93c5fd;
-  --gk-color-primary-soft: #172554;
-  --gk-color-primary-border: #2563eb;
-  --gk-color-primary-foreground: #0f172a;
-  --gk-focus-ring: rgb(96 165 250 / 42%);
-  --gk-overlay: rgb(2 6 23 / 74%);
+  color-scheme: dark;
+  --gk-color-canvas: #101116;
+  --gk-color-surface: #1a1c24;
+  --gk-color-surface-subtle: #252832;
+  --gk-color-text: #e5e7f1;
+  --gk-color-heading: #fafaff;
+  --gk-color-muted: #acb2c4;
+  --gk-color-placeholder: #9ba2b7;
+  --gk-color-border: #464b5d;
+  --gk-color-border-subtle: #323645;
+  --gk-color-control: #80889e;
+  --gk-color-primary: #acafff;
+  --gk-color-primary-hover: #c4c7ff;
+  --gk-color-primary-soft: #2b2c52;
+  --gk-color-primary-border: #4b4e88;
+  --gk-color-primary-foreground: #151538;
+  --gk-color-success: #74e1b2;
+  --gk-color-success-soft: #14382f;
+  --gk-color-success-border: #235545;
+  --gk-color-warning: #ffca7c;
+  --gk-color-warning-soft: #402f20;
+  --gk-color-warning-border: #634b2b;
+  --gk-color-danger: #ff8ca2;
+  --gk-color-danger-strong: #ffadbc;
+  --gk-color-danger-soft: #442330;
+  --gk-color-danger-border: #693243;
+  --gk-color-danger-foreground: #390916;
+  --gk-focus-ring: #a7aaff;
+  --gk-overlay: rgb(3 4 10 / 68%);
+  --gk-shadow-sm: 0 1px 3px rgb(0 0 0 / 24%);
+  --gk-shadow-md: 0 2px 6px rgb(0 0 0 / 12%), 0 10px 24px -6px rgb(0 0 0 / 22%);
+  --gk-shadow-lg: 0 20px 64px -12px rgb(0 0 0 / 65%);
 }
 
 .gk-theme-emerald {
-  --gk-color-primary: #059669;
-  --gk-color-primary-hover: #047857;
-  --gk-color-primary-soft: #ecfdf5;
-  --gk-color-primary-border: #6ee7b7;
-  --gk-focus-ring: rgb(5 150 105 / 30%);
+  --gk-color-primary: #047358;
+  --gk-color-primary-hover: #065943;
+  --gk-color-primary-soft: #e1f8ef;
+  --gk-color-primary-border: #a6e5d0;
+  --gk-focus-ring: #078463;
 }
 
 .gk-theme-rose {
-  --gk-color-primary: #e11d48;
-  --gk-color-primary-hover: #be123c;
-  --gk-color-primary-soft: #fff1f2;
-  --gk-color-primary-border: #fda4af;
-  --gk-focus-ring: rgb(225 29 72 / 30%);
+  --gk-color-primary: #bd245a;
+  --gk-color-primary-hover: #a11447;
+  --gk-color-primary-soft: #ffedf4;
+  --gk-color-primary-border: #ffc1d9;
+  --gk-focus-ring: #ca3064;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --gk-motion-fast: 0.001ms;
-    --gk-motion-enter: 0.001ms;
+    --gk-motion-fast: 0s;
+    --gk-motion-enter: 0s;
+    --gk-motion-emphasis: 0s;
   }
 }
 

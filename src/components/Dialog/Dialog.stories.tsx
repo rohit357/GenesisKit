@@ -31,12 +31,15 @@ type Story = StoryObj<typeof meta>;
 // story is interactive and the focus trap + scroll lock can be exercised.
 export const Playground: Story = {
   render: (args) => {
+    const [container, setContainer] = useState<HTMLDivElement | null>(null);
     const [open, setOpen] = useState(false);
     return (
       <>
         <Button onClick={() => setOpen(true)}>Open dialog</Button>
+        <div ref={setContainer} />
         <Dialog
           {...args}
+          container={container}
           open={open}
           onClose={() => setOpen(false)}
           footer={
@@ -59,6 +62,7 @@ export const Playground: Story = {
 
 export const Sizes: Story = {
   render: (args) => {
+    const [container, setContainer] = useState<HTMLDivElement | null>(null);
     const [openSize, setOpenSize] = useState<"sm" | "md" | "lg" | null>(null);
     const close = () => setOpenSize(null);
     return (
@@ -72,8 +76,10 @@ export const Sizes: Story = {
         <Button variant="secondary" onClick={() => setOpenSize("lg")}>
           Large (42rem)
         </Button>
+        <div ref={setContainer} />
         <Dialog
           {...args}
+          container={container}
           open={openSize !== null}
           size={openSize ?? "md"}
           onClose={close}
@@ -92,11 +98,19 @@ export const Sizes: Story = {
 
 export const WithoutFooter: Story = {
   render: (args) => {
+    const [container, setContainer] = useState<HTMLDivElement | null>(null);
     const [open, setOpen] = useState(false);
     return (
       <>
         <Button onClick={() => setOpen(true)}>Open dialog</Button>
-        <Dialog {...args} open={open} onClose={() => setOpen(false)} title="Notification">
+        <div ref={setContainer} />
+        <Dialog
+          {...args}
+          container={container}
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Notification"
+        >
           A simple dialog with a title, body, and close button only.
         </Dialog>
       </>

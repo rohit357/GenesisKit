@@ -51,7 +51,7 @@ remain unchanged so taps and clicks stay accessible.
 Personality classes layer on top of any theme:
 
 | Class                  | Feel                                                    |
-| | |
+| --- | --- |
 | `gk-personality-soft`  | Larger radii, softer shadows, gentler surface contrast. |
 | `gk-personality-sharp` | Minimal radii, stronger borders, geometric feel.        |
 | `gk-personality-glass` | Translucent surfaces + backdrop blur on elevated cards, dialogs, alerts. |
@@ -104,7 +104,7 @@ Override any primitive or semantic token at any level:
 ## 6. Primitive token reference (selection)
 
 | Token                   | Use                            |
-| | |
+| --- | --- |
 | `--gk-color-canvas`     | Page background                |
 | `--gk-color-surface`    | Cards, dialogs, fields         |
 | `--gk-color-surface-subtle` | Soft cards, footer bg       |
@@ -118,7 +118,37 @@ Override any primitive or semantic token at any level:
 | `--gk-radius-{sm,md,lg,xl,full}` | Shape scale            |
 | `--gk-motion-{fast,enter,emphasis}` + `--gk-ease-{standard,out}` | Motion |
 
-## 7. `createTheme()` — investigation deferred
+## 7. Motion
+
+The [interactive explorer](https://rohit357.github.io/GenesisKit/iframe.html?id=showcase-library--explorer&viewMode=story) includes a Motion tab. Use slow motion to compare the curves.
+
+| Token | Default | Typical use |
+| --- | --- | --- |
+| `--gk-motion-fast` | 140ms | Button, field and hover feedback |
+| `--gk-motion-enter` | 220ms | Tab indicators, panels and check marks |
+| `--gk-motion-emphasis` | 310ms | Dialog, alert and switch movement |
+
+Pair the durations with `--gk-ease-standard`, `--gk-ease-out` or `--gk-ease-spring`.
+The defaults set all three durations to zero for reduced motion. Loading indicators
+stay visible and stop rotating. Scope custom timing to users who allow motion.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .workspace {
+    --gk-motion-fast: 120ms;
+    --gk-motion-emphasis: 260ms;
+  }
+}
+```
+
+## 8. Fonts and portals
+
+The explorer loads Geist locally. To reuse your application font, set
+`--gk-font-sans` on a container. For a portalled dialog, put the theme on
+`html` or pass a node within your themed section as the
+[dialog container](src/components/Dialog/README.md).
+
+## 9. `createTheme()` — investigation deferred
 
 A `createTheme()` JS helper is **not** shipped in this milestone. The
 CSS-first architecture already lets consumers override any token at any

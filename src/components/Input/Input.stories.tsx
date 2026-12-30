@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Mail, CircleCheck } from "lucide-react";
 import { Input } from "./Input";
 
 const meta = {
@@ -47,4 +48,12 @@ export const Disabled: Story = {
 
 export const FullWidth: Story = {
   args: { fullWidth: true }
+};
+
+export const WithIcons: Story = {
+  args: {
+    startIcon: <Mail size={16} />,
+    endIcon: <CircleCheck size={16} />,
+    defaultValue: "mia@example.com"
+  }
 };

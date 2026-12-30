@@ -1,12 +1,12 @@
-<!-- Hero Banner -->
-
 # GenesisKit
 
 **An accessible, themeable React component library and design system — built with TypeScript.**
 
 GenesisKit is an open-source React UI library of small, predictable, accessible components. Every component ships with real ARIA wiring, keyboard support, CSS-variable theming, and full TypeScript types — so you can build polished, consistent interfaces without fighting your design system.
 
-<!-- Component Showcase -->
+[**Explore all 14 components**](https://rohit357.github.io/GenesisKit/iframe.html?id=showcase-library--explorer&viewMode=story) · [API reference](https://rohit357.github.io/GenesisKit/) · [Theme guide](THEMING.md)
+
+[![GenesisKit component explorer with interactive buttons, a Mount Fuji card, switches, avatars, tabs and badges](docs/explorer.png)](https://rohit357.github.io/GenesisKit/iframe.html?id=showcase-library--explorer&viewMode=story)
 
 <p>
   <a href="https://www.npmjs.com/package/genesiskit"><img alt="npm version" src="https://img.shields.io/npm/v/genesiskit.svg?logo=npm"></a>
@@ -120,8 +120,8 @@ Fourteen components are available today:
 
 | Component | Description |
 | --- | --- |
-| `Button` | Primary, secondary, ghost, and danger variants with a loading state. |
-| `Input` | Labeled text field with description, error, and size options. |
+| `Button` | Eight variants, three sizes, icon composition and a loading state. |
+| `Input` | Labeled text field with optional icons, descriptions and validation. |
 | `Card` | Content surface with configurable heading level and semantics. |
 | `Checkbox` | Accessible checkbox with label, description, and error. |
 | `Textarea` | Multiline text field with resize control. |
@@ -137,9 +137,13 @@ Fourteen components are available today:
 
 ## Storybook
 
-The live component playground doubles as the public demo, with a theme switcher for every scheme.
+Open **Showcase → Library → Explorer** to try the components together.
 
-<!-- Storybook Preview -->
+- Press `/` to search. Choose the code icon on a tile to copy a standalone React example.
+- Compare Genesis, Midnight, Emerald and Rose under **Themes**. Pick a style and density, then copy the wrapper into your app.
+- Replay the easing curves at normal speed or in slow motion under **Motion**. System reduced-motion preferences apply throughout.
+
+The gallery uses Geist and Lucide locally. The published component styles use your available fonts and accept your own icons.
 
 🔗 **Live demo:** [rohit357.github.io/GenesisKit](https://rohit357.github.io/GenesisKit/)
 

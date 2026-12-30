@@ -1,8 +1,10 @@
-import { forwardRef, useId, useRef, useState } from "react";
+import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { TabsProps } from "./Tabs.types";
 import "./Tabs.css";
 import { cx } from "../../utils/cx";
+
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
   (
@@ -26,6 +28,33 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     const selectedValue = value ?? internalValue;
     const activeItem = items.find((item) => item.value === selectedValue) ?? items[0];
     const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+    const previousTab = useRef<HTMLButtonElement | null>(null);
+    const activeIndex = items.indexOf(activeItem);
+
+    // The indicator lives on the selected tab. Animate from the previous tab's
+    // bounds so unequal widths, scrolling and later resizes need no observers.
+    useClientLayoutEffect(() => {
+      const tab = tabRefs.current[activeIndex];
+      const previous = previousTab.current;
+      previousTab.current = tab;
+      if (
+        !tab ||
+        !previous?.isConnected ||
+        tab === previous ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      const x = previous.offsetLeft - tab.offsetLeft;
+      const y = previous.offsetTop - tab.offsetTop;
+      tab.style.setProperty(
+        "--_gk-tab-from",
+        `translate(${x}px, ${y}px) scale(${previous.offsetWidth / (tab.offsetWidth || 1)}, ${previous.offsetHeight / (tab.offsetHeight || 1)})`
+      );
+      return () => {
+        tab.style.removeProperty("--_gk-tab-from");
+      };
+    }, [activeIndex, activeItem?.value]);
 
     const selectTab = (nextValue: string) => {
       setInternalValue(nextValue);

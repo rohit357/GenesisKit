@@ -6,6 +6,14 @@ import { describe, expect, it, vi } from "vitest";
 import { Input } from "./Input";
 
 describe("Input", () => {
+  it("keeps both adornments out of the accessible name", () => {
+    render(<Input label="Search" startIcon="Find" endIcon="Hint" />);
+    expect(screen.getByRole("textbox", { name: "Search" })).toBeInTheDocument();
+    for (const icon of ["Find", "Hint"]) {
+      expect(screen.getByText(icon)).toHaveAttribute("aria-hidden", "true");
+    }
+  });
+
   it("associates the visible label with the input", () => {
     render(<Input label="Email address" />);
 

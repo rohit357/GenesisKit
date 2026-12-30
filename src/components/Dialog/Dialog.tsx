@@ -19,6 +19,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(
   (
     {
       open,
+      container,
       title,
       description,
       footer,
@@ -51,7 +52,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(
     if (!open) return null;
 
     return (
-      <Portal>
+      <Portal container={container}>
         <div
           className="gk-dialog__backdrop"
           role="presentation"

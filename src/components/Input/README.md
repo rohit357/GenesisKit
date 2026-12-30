@@ -24,3 +24,11 @@ with the input through `aria-describedby`.
 Sizes: `sm`, `md`, and `lg`. Set `fullWidth` when the field should fill its
 container.
 
+
+Use `startIcon` and `endIcon` for decorative icons inside the field. Keep
+interactive controls outside these slots. The icons are hidden from assistive
+technology and clicks pass through to the input.
+
+```tsx
+<Input label="Email" type="email" startIcon={<MailIcon />} />
+```
